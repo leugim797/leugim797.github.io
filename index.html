@@ -12,10 +12,10 @@
   <meta property="og:title" content="Miguel Ángel Herrera · Portfolio de desarrollo web">
   <meta property="og:description" content="Estudiante de 1.º de DAW en Granada. Busco prácticas de desarrollo web.">
   <meta property="og:url" content="https://leugim797.github.io/">
-  <meta property="og:image" content="https://leugim797.github.io/img/candela-portada.jpg">
+  <meta property="og:image" content="https://leugim797.github.io/img/candela-inicio.jpg">
 
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/estilos.css?v=2">
+  <link rel="stylesheet" href="css/estilos.css?v=3">
 
   <!-- Primero los datos y después el código que los pinta. Este orden importa. -->
   <script src="datos/trabajos.js" defer></script>
@@ -24,22 +24,26 @@
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
+  <!-- El menú se queda fijo arriba al bajar por la página -->
+  <nav class="barra" aria-label="Principal">
+    <div class="ancho menu">
+      <a href="#destacados">Destacados</a>
+      <a href="#evolucion">De práctica a juego</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#como-trabajo">Cómo trabajo</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </nav>
+
   <!-- ========== 1. PRESENTACIÓN ========== -->
   <header class="cabecera">
     <div class="ancho">
-      <nav class="menu" aria-label="Principal">
-        <a href="#destacados">Destacados</a>
-        <a href="#evolucion">De práctica a juego</a>
-        <a href="#trabajos">Trabajos</a>
-        <a href="#como-trabajo">Cómo trabajo</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
-
       <div class="presentacion">
         <div class="presentacion-texto">
           <h1>Miguel Ángel<br>Herrera</h1>
           <p class="subtitulo">Estudiante de 1.º de DAW en Granada</p>
           <p class="entrada">Llevo ideas hasta el final: las documento, dirijo su desarrollo con IA y reviso el resultado. En cada proyecto mejoro también el método.</p>
+          <p class="experiencia">Antes de programar di clases particulares de ciencias y trabajé como asesor comercial y agente inmobiliario. De ahí traigo explicar lo complicado con palabras sencillas y entender qué necesita la otra persona. Hoy soy el delegado de mi clase.</p>
           <div class="botones">
             <a class="boton boton-principal" href="#contacto">Busco prácticas de desarrollo web</a>
             <a class="boton" href="mailto:leugim797@gmail.com">Correo</a>
@@ -49,8 +53,8 @@
         </div>
 
         <figure class="presentacion-imagen">
-          <img src="img/candela-portada.jpg" width="1200" height="675"
-               alt="Candela mira la Alhambra steampunk desde un mirador, con un farol en la mano">
+          <img src="img/candela-inicio.jpg" width="1280" height="720"
+               alt="Pantalla de inicio de Candela y el Corazón de Granada: el título, el menú y Candela con un farol frente a la Alhambra steampunk">
           <figcaption>Candela y el Corazón de Granada, mi proyecto más grande</figcaption>
         </figure>
       </div>

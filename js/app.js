@@ -310,7 +310,7 @@ function crearTarjeta(trabajo, esDestacado) {
       crear("p", "tecnologias", (datos.tecnologias || []).join(" · ")),
     ]);
 
-    // Un destacado ya se ve en grande arriba: aquí va sin imagen y con un enlace a su sitio
+    // Un destacado ya se cuenta entero arriba: aquí va con un enlace a su sitio
     const pie = crear("div", "tarjeta-pie");
     let enlaces = crearEnlaces(datos);
     if (esDestacado) {
@@ -320,7 +320,8 @@ function crearTarjeta(trabajo, esDestacado) {
     rellenar(pie, [crearEtiquetas(datos), enlaces]);
     cuerpo.append(pie);
 
-    rellenar(tarjeta, [esDestacado ? null : crearMedio(datos), cuerpo]);
+    // El clip de un destacado ya se reproduce arriba: aquí basta con su imagen
+    rellenar(tarjeta, [crearMedio(esDestacado ? { ...datos, clip: "" } : datos), cuerpo]);
   }
 
   pintar(0);

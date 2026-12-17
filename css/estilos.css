@@ -44,7 +44,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 52px; -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
@@ -113,23 +113,30 @@ section { padding-top: 88px; }
 
 /* ---------- 3. Cabecera ---------- */
 
-.cabecera { background: var(--noche); color: var(--blanco); padding: 16px 0 56px; }
+.cabecera { background: var(--noche); color: var(--blanco); padding: 36px 0 56px; }
 
+/* Menú fijo: acompaña al bajar. Si cambia de alto, cambia también scroll-padding-top (apartado 2). */
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--noche);
+  border-bottom: 1px solid #26344d;
+}
 .menu {
   display: flex;
-  flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 0 28px;
-  margin-bottom: 28px;
+  gap: 28px;
   font-size: 15px;
   font-weight: 500;
+  white-space: nowrap;
 }
-.menu a { padding: 10px 0; color: var(--blanco); text-decoration: none; }
+.menu a { padding: 14px 0; color: var(--blanco); text-decoration: none; }
 .menu a:hover { text-decoration: underline; text-underline-offset: 6px; }
 
 .presentacion {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr);
   gap: 48px;
   align-items: center;
 }
@@ -137,11 +144,12 @@ section { padding-top: 88px; }
 
 h1 { font-size: clamp(58px, 8vw, 104px); line-height: 0.92; }
 .subtitulo { font-size: 20px; font-weight: 600; color: var(--agua); }
-.entrada { max-width: 500px; font-size: 18px; color: #e3e9ee; }
+.entrada { max-width: 540px; font-size: 18px; color: #e3e9ee; }
+.experiencia { max-width: 540px; color: #b9c6d1; }
 
 .presentacion-imagen img {
   width: 100%; height: auto;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: var(--esquina);
 }
@@ -196,7 +204,7 @@ h1 { font-size: clamp(58px, 8vw, 104px); line-height: 0.92; }
 .medio {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--agua-clara);
   border-radius: var(--esquina);
@@ -245,7 +253,6 @@ h1 { font-size: clamp(58px, 8vw, 104px); line-height: 0.92; }
   gap: 40px;
   align-items: center;
 }
-.destacado:first-child .medio { aspect-ratio: 16 / 9; }
 .destacado:first-child .destacado-texto:only-child { grid-column: 1 / -1; }   /* si no hay imagen */
 .destacado-texto { display: grid; gap: 14px; justify-items: start; max-width: 620px; }
 .destacado h3 { font-size: 34px; }
@@ -304,8 +311,6 @@ h1 { font-size: clamp(58px, 8vw, 104px); line-height: 0.92; }
 .mes:first-child { margin-top: 12px; }
 
 .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 24px; }
-/* Si alguna tarjeta del mes lleva imagen, cada una mide lo suyo y no quedan huecos */
-.rejilla:has(.medio) { align-items: start; }
 
 .tarjeta {
   display: flex;
@@ -405,8 +410,8 @@ h1 { font-size: clamp(58px, 8vw, 104px); line-height: 0.92; }
 
 @media (max-width: 600px) {
   .ancho { padding-inline: 20px; }
-  .cabecera { padding: 8px 0 40px; }
-  .menu { justify-content: flex-start; gap: 0 20px; margin-bottom: 20px; }
+  .cabecera { padding: 28px 0 40px; }
+  .menu { justify-content: flex-start; gap: 20px; overflow-x: auto; scrollbar-width: none; }   /* se desliza con el dedo */
   .presentacion { gap: 32px; }
   .presentacion-texto { gap: 14px; }
   .subtitulo { font-size: 18px; }
