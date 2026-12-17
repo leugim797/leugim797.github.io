@@ -1,76 +1,10 @@
 /* =====================================================================
-   TRABAJOS DEL PORTFOLIO
-   Este es el único archivo que hay que tocar para añadir un trabajo.
+   Datos del portfolio. La web se genera a partir de este archivo.
 
-   CÓMO AÑADIR UNO
-   1. Copia el bloque de la plantilla, desde la llave { hasta },
-   2. Pégalo justo debajo de la línea  const TRABAJOS = [
-   3. Rellénalo. Lo que no tengas, déjalo vacío: "" (la web no lo enseña).
-   4. Guarda y recarga la página. El orden por fecha y los filtros salen solos.
-
-   PLANTILLA
-
-  {
-    titulo: "",
-    fecha: "2027-01-15",
-    curso: "1.º de DAW",
-    tipo: "Práctica",
-    asignatura: "Programación",
-    etiqueta: "Versión de clase",
-    queHace: "",
-    queAprendi: "",
-    tecnologias: ["HTML", "CSS", "JavaScript"],
-    demo: "",
-    codigo: "",
-    clip: "",
-    imagen: "",
-    descripcionImagen: "",
-    destacado: false,
-    versiones: [],
-  },
-
-   QUÉ VA EN CADA CAMPO
-   titulo             Nombre del trabajo.
-   fecha              "AAAA-MM-DD". Si no sabes el día, vale "AAAA-MM".
-   curso              Siempre escrito igual: "1.º de DAW" o "2.º de DAW".
-   tipo               "Práctica" o "Proyecto personal".
-   asignatura         "Programación", "Lenguaje de Marcas"... En un proyecto personal, "".
-   etiqueta           "Versión de clase", "Apoyado con IA" o "Dirigido con IA".
-   queHace            2 frases como máximo.
-   queAprendi         1 frase.
-   tecnologias        Lista. Escríbelas siempre igual, porque con ellas se hace el filtro.
-   demo               Dirección de la web funcionando.
-   codigo             Dirección del código en GitHub.
-   clip               "clips/nombre.mp4": sin sonido, 5-8 segundos, 1,5 MB como máximo.
-   imagen             "img/nombre.jpg": se ve mientras carga el clip o si el clip falla.
-   descripcionImagen  Qué se ve en la imagen, para quien no puede verla.
-   destacado          true o false. Como máximo 3 trabajos con true.
-   versiones          Otras versiones del mismo trabajo (ver más abajo).
-
-   CAMPOS OPCIONALES
-   estado             "En desarrollo", "En fase final"... Se ve junto a la etiqueta.
-   textoDemo          Cambia el texto del enlace "Ver funcionando".
-   problema, queDecidi, queCambie    Solo se ven en los destacados.
-
-   TRABAJO CON VERSIÓN DE CLASE Y VERSIÓN CON IA
-   Los campos de arriba son la versión de clase. La otra va en "versiones",
-   y solo necesita lo que sea distinto:
-
-    versiones: [
-      {
-        nombre: "Con IA",
-        etiqueta: "Dirigido con IA",
-        cambio: "Una frase sobre qué cambió.",
-        demo: "",
-        codigo: "",
-        clip: "",
-        imagen: "",
-      },
-    ],
-
-   SI ALGO NO SE VE
-   Casi siempre falta una coma o unas comillas. Pulsa F12 y mira la
-   pestaña "Consola": dice en qué línea está el error.
+   TRABAJOS    Proyectos y prácticas. Los campos vacíos no se muestran.
+               "versiones" guarda otras versiones del mismo trabajo, solo
+               con los campos que cambian respecto a la principal.
+   EVOLUCION   Los pasos de la sección "De práctica a juego".
    ===================================================================== */
 
 const TRABAJOS = [

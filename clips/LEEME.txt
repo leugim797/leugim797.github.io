@@ -1,5 +1,0 @@
-Guarda aquí los clips de los trabajos.
-
-- Formato MP4, sin sonido, de 5 a 8 segundos y 1,5 MB como máximo.
-- Nombres en minúsculas, sin espacios, tildes ni eñes. Ejemplo: caja-fuerte.mp4
-- Después escribe la ruta en datos/trabajos.js. Ejemplo: clip: "clips/caja-fuerte.mp4"
