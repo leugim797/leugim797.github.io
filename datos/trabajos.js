@@ -24,8 +24,10 @@ const TRABAJOS = [
       "Quería llevar un ejercicio de clase más lejos: de adivinar una combinación a investigar, hablar con personajes y resolver acertijos.",
     queDecidi:
       "La historia, los puzles, el arte y la música. También que cada pista importe para llegar al final bueno.",
-    queCambie: "",
-    queAprendi: "",
+    queCambie:
+      "Quienes lo probaron pasaron por alto algunas partes, así que las resalté. También cambié la música que sonaba genérica y añadí muchos más objetos para mantener la estética.",
+    queAprendi:
+      "Que yo no podía medir la dificultad de los puzles, porque ya sabía las respuestas: tenían que probarlos otros. También a explicar mejor a cada IA lo que busco en imagen, vídeo, música y voz, y a definir lo importante antes de empezar.",
     tecnologias: ["HTML", "CSS", "JavaScript"],
     demo: "https://leugim797.github.io/candela-corazon-granada/",
     codigo: "https://github.com/leugim797/candela-corazon-granada",
@@ -51,8 +53,9 @@ const TRABAJOS = [
     queDecidi:
       "Que Atenea planifique pero no escriba código, y que ninguna etapa avance sin mi visto bueno.",
     queCambie:
-      "Tras un proyecto lento y caro añadí a Deméter, que al terminar cada trabajo propone mejoras reales para la versión siguiente.",
-    queAprendi: "",
+      "Tras un proyecto lento y caro añadí a Deméter, que al terminar cada trabajo propone mejoras reales para la versión siguiente. La integración con Telegram resultó menos útil de lo que esperaba y buscaré otra alternativa.",
+    queAprendi:
+      "A repartir el trabajo entre agentes: un papel con sentido para cada uno, solo las herramientas que necesita y el gasto de tokens controlado. También a dividir un proyecto grande en etapas para no llenar la ventana de contexto.",
     tecnologias: ["Claude Code", "Markdown"],
     demo: "#como-trabajo",
     textoDemo: "Cómo funciona",
@@ -73,14 +76,15 @@ const TRABAJOS = [
     asignatura: "",
     etiqueta: "Dirigido con IA",
     queHace:
-      "Clase, proyectos y casa en un solo sitio. Lee el Excel compartido de clase y las entregas de Canvas.",
+      "Clase, proyectos y casa en un solo sitio. Lee el Excel compartido de clase y las entregas de Canvas. Lo uso a diario: ordena mis tareas y, como delegado, me ayuda a avisar a la clase de entregas, prácticas y exámenes.",
     problema:
       "Las tareas de clase estaban repartidas entre un Excel compartido y el campus, y las mías en otro sitio.",
     queDecidi:
       "Separar los datos de las páginas, para poder cambiar de dónde vienen sin rehacerlas.",
     queCambie:
       "Al principio quería escribir también en el Excel; al final decidí que el panel solo lo lea.",
-    queAprendi: "",
+    queAprendi:
+      "A traer información de otras plataformas con conectores y a trabajar con datos reales. Lo más difícil fue evitar duplicados: la misma tarea podía estar en la web de origen, en el panel y en Google Calendar.",
     tecnologias: ["HTML", "CSS", "JavaScript"],
     demo: "https://leugim797.github.io/panel-de-tareas/?demo",
     codigo: "https://github.com/leugim797/panel-de-tareas",
