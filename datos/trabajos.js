@@ -56,7 +56,7 @@ const TRABAJOS = [
     tecnologias: ["Claude Code", "Markdown"],
     demo: "#como-trabajo",
     textoDemo: "Cómo funciona",
-    codigo: "",
+    codigo: "https://github.com/leugim797/panteon",
     clip: "",
     imagen: "img/el-panteon.svg",
     descripcionImagen:
