@@ -1,0 +1,425 @@
+/* =====================================================================
+   Estilos del portfolio
+   1. Colores y letra · 2. Base · 3. Cabecera · 4. Piezas comunes
+   5. Destacados · 6. De práctica a juego · 7. Filtros y tarjetas
+   8. Cómo trabajo · 9. Pie · 10. Móvil · 11. Menos movimiento
+   ===================================================================== */
+
+
+/* ---------- 1. Colores y letra ---------- */
+
+/* Los colores del currículum. Si cambias uno aquí, cambia en toda la web. */
+:root {
+  --noche: #0c162c;         /* azul noche: cabecera, pie y títulos */
+  --bosque: #253b3f;        /* títulos de sección y botones */
+  --enlace: #2f5653;
+  --agua: #a9cbc8;          /* verde agua: botón principal */
+  --agua-media: #719996;    /* subrayado y foco */
+  --agua-clara: #e6efee;    /* fondos suaves */
+  --linea: #cfdbda;
+  --texto: #1b2a3a;
+  --texto-suave: #4b5f6b;
+  --blanco: #ffffff;
+
+  --letra-titulos: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --letra-texto: "Montserrat", system-ui, "Segoe UI", sans-serif;
+  --esquina: 8px;
+}
+
+/* Las letras van en la carpeta fuentes/: así funcionan también sin conexión */
+@font-face {
+  font-family: "Bebas Neue";
+  src: url("../fuentes/bebas-neue.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fuentes/montserrat.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+
+/* ---------- 2. Base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--blanco);
+  color: var(--texto);
+  font-family: var(--letra-texto);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-wrap: break-word;   /* un título larguísimo no rompe la página */
+}
+
+h1, h2, h3, h4, p, dl, dd, figure { margin: 0; }
+
+h1, h2, h3, h4 {
+  font-family: var(--letra-titulos);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+h2 { font-size: 52px; color: var(--bosque); }
+h3, h4 { color: var(--noche); }
+
+img, video { display: block; max-width: 100%; }
+
+a { color: var(--enlace); }
+a:hover { color: var(--noche); }
+
+:focus-visible { outline: 3px solid var(--agua-media); outline-offset: 3px; }
+
+[hidden] { display: none !important; }
+
+section { padding-top: 88px; }
+
+/* Ancho máximo del contenido, centrado */
+.ancho { max-width: 1200px; margin: 0 auto; padding-inline: 32px; }
+
+/* Solo para lectores de pantalla */
+.oculto {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Enlace que aparece al pulsar el tabulador por primera vez */
+.saltar {
+  position: absolute;
+  left: 16px; top: -80px;
+  z-index: 10;
+  padding: 12px 18px;
+  background: var(--blanco);
+  color: var(--noche);
+}
+.saltar:focus { top: 16px; }
+
+.aviso {
+  margin-top: 48px;
+  padding: 20px 24px;
+  background: var(--agua-clara);
+  border-radius: var(--esquina);
+}
+
+
+/* ---------- 3. Cabecera ---------- */
+
+.cabecera { background: var(--noche); color: var(--blanco); padding: 16px 0 56px; }
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 28px;
+  margin-bottom: 28px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.menu a { padding: 10px 0; color: var(--blanco); text-decoration: none; }
+.menu a:hover { text-decoration: underline; text-underline-offset: 6px; }
+
+.presentacion {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+.presentacion-texto { display: grid; gap: 18px; justify-items: start; }
+
+h1 { font-size: clamp(58px, 8vw, 104px); line-height: 0.92; }
+.subtitulo { font-size: 20px; font-weight: 600; color: var(--agua); }
+.entrada { max-width: 500px; font-size: 18px; color: #e3e9ee; }
+
+.presentacion-imagen img {
+  width: 100%; height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--esquina);
+}
+.presentacion-imagen figcaption { margin-top: 10px; font-size: 14px; color: #b9c6d1; }
+
+
+/* ---------- 4. Piezas comunes ---------- */
+
+/* Trazo verde agua detrás de los títulos, como en el currículum */
+.subrayado {
+  margin-left: -0.1em;
+  padding: 0 0.25em 0 0.1em;
+  background: linear-gradient(transparent 58%, rgba(113, 153, 150, 0.6) 58%, rgba(113, 153, 150, 0.6) 92%, transparent 92%);
+}
+
+.intro { max-width: 680px; margin-top: 12px; font-size: 18px; }
+
+.botones { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 6px; }
+
+/* Botones sobre fondo azul noche */
+.boton {
+  padding: 12px 14px;
+  border: 1px solid #5d7387;
+  border-radius: 6px;
+  color: var(--blanco);
+  font-weight: 600;
+  text-decoration: none;
+}
+.boton:hover { border-color: var(--agua); color: var(--agua); }
+.boton-principal { background: var(--agua); border-color: var(--agua); color: var(--noche); font-weight: 700; }
+.boton-principal:hover { background: var(--blanco); border-color: var(--blanco); color: var(--noche); }
+
+.etiquetas { display: flex; flex-wrap: wrap; gap: 8px; }
+.etiqueta {
+  padding: 4px 12px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.etiqueta-clase { background: var(--agua-clara); color: #1f4643; }
+.etiqueta-apoyado { background: #b9d3d0; color: #0c2b29; }
+.etiqueta-dirigido { background: var(--noche); color: var(--blanco); }
+.etiqueta-estado { border-color: var(--texto-suave); color: var(--texto-suave); }
+
+.enlaces { display: flex; flex-wrap: wrap; gap: 0 24px; font-weight: 700; }
+.enlaces a { padding: 10px 0; }
+
+.fecha { font-size: 14px; color: var(--texto-suave); }
+
+/* Recuadro de imagen y clip. El clip va encima de la imagen. */
+.medio {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--agua-clara);
+  border-radius: var(--esquina);
+  box-shadow: 0 0 0 1px var(--linea);
+}
+.medio img, .medio video {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.medio video { opacity: 0; transition: opacity 0.3s; }
+.medio video.visible { opacity: 1; }
+
+.boton-clip {
+  display: none;
+  position: absolute;
+  right: 10px; bottom: 10px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(12, 22, 44, 0.85);
+  color: var(--blanco);
+  font: 600 14px var(--letra-texto);
+  cursor: pointer;
+}
+.con-clip .boton-clip { display: block; }
+.boton-clip:focus-visible { outline-color: var(--blanco); outline-offset: -6px; }
+
+
+/* ---------- 5. Destacados ---------- */
+
+/* El primero ocupa todo el ancho; los otros dos van debajo, en dos columnas */
+.destacados {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px 40px;
+  margin-top: 40px;
+}
+.destacado { display: grid; gap: 20px; align-content: start; scroll-margin-top: 24px; }
+.destacado:first-child {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+.destacado:first-child .medio { aspect-ratio: 16 / 9; }
+.destacado:first-child .destacado-texto:only-child { grid-column: 1 / -1; }   /* si no hay imagen */
+.destacado-texto { display: grid; gap: 14px; justify-items: start; max-width: 620px; }
+.destacado h3 { font-size: 34px; }
+.destacado:first-child h3 { font-size: 40px; }
+
+
+/* ---------- 6. De práctica a juego ---------- */
+
+.evolucion {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.evolucion li { display: flex; flex-direction: column; gap: 12px; }
+.evolucion h3 { margin-top: 4px; font-size: 28px; }
+
+
+/* ---------- 7. Filtros y tarjetas ---------- */
+
+.filtros { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; margin-top: 32px; }
+.filtro-tipo { display: flex; flex-wrap: wrap; gap: 10px; margin-right: auto; }
+
+.filtros button, .filtros select, .boton-mas {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--bosque);
+  border-radius: 6px;
+  background: var(--blanco);
+  color: var(--bosque);
+  font: 600 15px var(--letra-texto);
+  cursor: pointer;
+}
+.filtros button:hover, .boton-mas:hover { background: var(--agua-clara); }
+.filtros button[aria-pressed="true"] { background: var(--bosque); color: var(--blanco); }
+.filtros select { padding: 0 12px; max-width: 100%; }
+.filtro-lista { display: grid; gap: 4px; }
+.filtro-lista label { font-size: 14px; font-weight: 600; color: var(--texto-suave); }
+
+.resultado { display: flex; flex-wrap: wrap; gap: 0 24px; align-items: center; min-height: 44px; margin-top: 12px; font-size: 15px; }
+.resultado p { color: var(--texto-suave); }
+.enlace {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--enlace);
+  font: 700 15px var(--letra-texto);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.mes { margin: 28px 0 16px; font-size: 28px; color: var(--bosque); }
+.mes:first-child { margin-top: 12px; }
+
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 24px; }
+/* Si alguna tarjeta del mes lleva imagen, cada una mide lo suyo y no quedan huecos */
+.rejilla:has(.medio) { align-items: start; }
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--linea);
+  border-radius: var(--esquina);
+}
+.tarjeta .medio { border-radius: 0; box-shadow: 0 1px 0 var(--linea); }
+.tarjeta-cuerpo { display: flex; flex: 1; flex-direction: column; gap: 10px; padding: 22px; font-size: 15px; }
+.tarjeta h4 { font-size: 27px; }
+.tecnologias { font-size: 14px; color: var(--texto-suave); }
+.tecnologias:empty { display: none; }
+.tarjeta-pie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  margin-top: auto;
+}
+
+/* Botones para pasar de la versión de clase a la versión con IA */
+.versiones { display: flex; flex-wrap: wrap; gap: 4px; align-self: flex-start; padding: 4px; background: var(--agua-clara); border-radius: 6px; }
+.versiones button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--bosque);
+  font: 600 14px var(--letra-texto);
+  cursor: pointer;
+}
+.versiones button[aria-pressed="true"] { background: var(--blanco); color: var(--noche); box-shadow: 0 0 0 1px var(--agua-media); }
+
+.sin-resultados { padding: 40px 24px; background: var(--agua-clara); border-radius: var(--esquina); }
+.boton-mas { display: block; margin: 32px auto 0; padding: 0 32px; }
+
+.leyenda { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 32px; margin-top: 40px; font-size: 14px; color: var(--texto-suave); }
+.leyenda dt { font-weight: 700; color: var(--texto); }
+
+
+/* ---------- 8. Cómo trabajo ---------- */
+
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 48px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pasos li { position: relative; padding: 20px 22px; background: var(--agua-clara); border-radius: var(--esquina); }
+.pasos h3 { margin-bottom: 8px; font-size: 25px; }
+.pasos p { font-size: 15px; }
+.pasos svg { position: absolute; right: -36px; top: calc(50% - 12px); width: 24px; height: 24px; color: var(--agua-media); }
+/* El tercero está al final de la fila: su flecha baja a la fila siguiente */
+.pasos li:nth-child(3) svg { right: calc(50% - 12px); top: calc(100% + 4px); transform: rotate(90deg); }
+.pasos .paso-mejora { background: var(--agua); }
+
+/* En ordenador la segunda fila va de derecha a izquierda, siguiendo la flecha */
+@media (min-width: 861px) {
+  .pasos li:nth-child(4) { grid-area: 2 / 3; }
+  .pasos li:nth-child(5) { grid-area: 2 / 2; }
+  .pasos li:nth-child(6) { grid-area: 2 / 1; }
+  .pasos li:nth-child(4) svg, .pasos li:nth-child(5) svg { right: auto; left: -36px; transform: rotate(180deg); }
+}
+
+.vuelta { display: flex; gap: 12px; align-items: center; margin-top: 20px; font-weight: 600; }
+.vuelta svg { flex: none; width: 24px; height: 24px; color: var(--agua-media); transform: rotate(90deg); }
+
+
+/* ---------- 9. Pie ---------- */
+
+.pie { margin-top: 96px; padding: 64px 0; background: var(--noche); color: #e3e9ee; }
+.pie-contenido { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; }
+.pie h2 { margin-bottom: 12px; color: var(--blanco); }
+.pie h3 { margin: 24px 0 6px; font-size: 24px; color: var(--agua); }
+.pie-enlaces { display: flex; flex-wrap: wrap; gap: 12px; }
+
+
+/* ---------- 10. Tableta y móvil ---------- */
+
+@media (max-width: 860px) {
+  .presentacion, .destacados, .destacado:first-child, .evolucion, .leyenda, .pasos { grid-template-columns: minmax(0, 1fr); }
+  .destacado:first-child { gap: 20px; }
+
+  /* El esquema pasa a una columna, con todas las flechas hacia abajo */
+  .pasos { gap: 36px; }
+  .pasos svg, .pasos li:nth-child(3) svg { right: calc(50% - 12px); top: calc(100% + 6px); transform: rotate(90deg); }
+}
+
+@media (max-width: 600px) {
+  .ancho { padding-inline: 20px; }
+  .cabecera { padding: 8px 0 40px; }
+  .menu { justify-content: flex-start; gap: 0 20px; margin-bottom: 20px; }
+  .presentacion { gap: 32px; }
+  .presentacion-texto { gap: 14px; }
+  .subtitulo { font-size: 18px; }
+  .entrada, .intro { font-size: 16px; }
+  section { padding-top: 64px; }
+  h2 { font-size: 44px; }
+  .filtro-lista { flex: 1 1 130px; }
+  .filtros select { width: 100%; }
+  .filtro-tipo { gap: 8px; }
+  .filtros button { padding: 0 14px; }
+}
+
+
+/* ---------- 11. Menos movimiento ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .medio video { transition: none; }
+}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Miguel Ángel Herrera · Portfolio de desarrollo web</title>
+  <meta name="description" content="Estudiante de 1.º de DAW en Granada. Busco prácticas de desarrollo web. Aquí están mis proyectos y mis prácticas de clase.">
+
+  <!-- Lo que se ve al compartir el enlace (LinkedIn, WhatsApp...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Miguel Ángel Herrera · Portfolio de desarrollo web">
+  <meta property="og:description" content="Estudiante de 1.º de DAW en Granada. Busco prácticas de desarrollo web.">
+  <meta property="og:url" content="https://leugim797.github.io/">
+  <meta property="og:image" content="https://leugim797.github.io/img/candela-portada.jpg">
+
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+
+  <!-- Primero los datos y después el código que los pinta. Este orden importa. -->
+  <script src="datos/trabajos.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ========== 1. PRESENTACIÓN ========== -->
+  <header class="cabecera">
+    <div class="ancho">
+      <nav class="menu" aria-label="Principal">
+        <a href="#destacados">Destacados</a>
+        <a href="#evolucion">De práctica a juego</a>
+        <a href="#trabajos">Trabajos</a>
+        <a href="#como-trabajo">Cómo trabajo</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="presentacion">
+        <div class="presentacion-texto">
+          <h1>Miguel Ángel<br>Herrera</h1>
+          <p class="subtitulo">Estudiante de 1.º de DAW en Granada</p>
+          <p class="entrada">Llevo ideas hasta el final: las documento, dirijo su desarrollo con IA y reviso el resultado. En cada proyecto mejoro también el método.</p>
+          <div class="botones">
+            <a class="boton boton-principal" href="#contacto">Busco prácticas de desarrollo web</a>
+            <a class="boton" href="mailto:leugim797@gmail.com">Correo</a>
+            <a class="boton" href="https://github.com/leugim797">GitHub</a>
+            <a class="boton" href="https://linkedin.com/in/miguelherreraserrano">LinkedIn</a>
+            <!-- Para ofrecer el currículum: guarda el PDF junto a este archivo y quita las marcas de comentario de la línea siguiente.
+            <a class="boton" href="curriculum.pdf" download>Currículum (PDF)</a>
+            -->
+          </div>
+        </div>
+
+        <figure class="presentacion-imagen">
+          <img src="img/candela-portada.jpg" width="1200" height="675"
+               alt="Candela mira la Alhambra steampunk desde un mirador, con un farol en la mano">
+          <figcaption>Candela y el Corazón de Granada, mi proyecto más grande</figcaption>
+        </figure>
+      </div>
+    </div>
+  </header>
+
+  <main class="ancho" id="contenido">
+
+    <!-- Solo se ve si el archivo de datos tiene un error o no hay JavaScript -->
+    <p class="aviso" id="aviso-datos" hidden></p>
+    <noscript><p class="aviso">Para ver los trabajos hace falta activar JavaScript. También puedes verlos en <a href="https://github.com/leugim797">mi GitHub</a>.</p></noscript>
+
+    <!-- ========== 2. DESTACADOS (los pinta js/app.js) ========== -->
+    <section id="destacados" aria-labelledby="titulo-destacados">
+      <h2 id="titulo-destacados"><span class="subrayado">Destacados</span></h2>
+      <div class="destacados" id="lista-destacados"></div>
+    </section>
+
+    <!-- ========== 3. DE PRÁCTICA A JUEGO (los pinta js/app.js) ========== -->
+    <section id="evolucion" aria-labelledby="titulo-evolucion">
+      <h2 id="titulo-evolucion"><span class="subrayado">De práctica a juego</span></h2>
+      <p class="intro">Un ejercicio de clase que fue creciendo hasta convertirse en mi proyecto más grande.</p>
+      <ol class="evolucion" id="lista-evolucion"></ol>
+    </section>
+
+    <!-- ========== 4. TODOS LOS TRABAJOS (los pinta js/app.js) ========== -->
+    <section id="trabajos" aria-labelledby="titulo-trabajos">
+      <h2 id="titulo-trabajos"><span class="subrayado">Todos los trabajos</span></h2>
+
+      <!-- Las opciones de los filtros salen solas de datos/trabajos.js -->
+      <div class="filtros">
+        <div class="filtro-tipo" id="filtro-tipo" role="group" aria-label="Filtrar por tipo"></div>
+        <div class="filtro-lista">
+          <label for="filtro-tecnologia">Tecnología</label>
+          <select id="filtro-tecnologia"></select>
+        </div>
+        <div class="filtro-lista">
+          <label for="filtro-fecha">Fecha</label>
+          <select id="filtro-fecha"></select>
+        </div>
+      </div>
+
+      <div class="resultado">
+        <p id="resumen" role="status"></p>
+        <button type="button" class="enlace" id="copiar-enlace" hidden>Copiar enlace con estos filtros</button>
+        <button type="button" class="enlace" id="quitar-filtros" hidden>Quitar filtros</button>
+      </div>
+
+      <div id="lista-trabajos"></div>
+      <button type="button" class="boton-mas" id="ver-mas" hidden>Ver más</button>
+
+      <dl class="leyenda">
+        <div><dt>Versión de clase</dt><dd>Código de mi nivel, que sé explicar entero.</dd></div>
+        <div><dt>Apoyado con IA</dt><dd>Código de mi nivel en el que la IA me ayudó; lo revisé y lo explico línea a línea.</dd></div>
+        <div><dt>Dirigido con IA</dt><dd>Yo decido y reviso, y la IA programa. El código supera mi nivel actual.</dd></div>
+      </dl>
+    </section>
+
+    <!-- ========== 5. CÓMO TRABAJO ========== -->
+    <section id="como-trabajo" aria-labelledby="titulo-como">
+      <h2 id="titulo-como"><span class="subrayado">Cómo trabajo</span></h2>
+      <p class="intro">Mis proyectos personales grandes siguen este recorrido con El Panteón, mi equipo de agentes de IA. Cada agente hace una sola cosa y yo doy el visto bueno al cerrar cada etapa.</p>
+
+      <!-- La flecha entre pasos es un svg que se repite con <use> -->
+      <svg width="0" height="0" class="oculto" aria-hidden="true">
+        <symbol id="flecha" viewBox="0 0 24 24"><path d="M3 12h17M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      </svg>
+
+      <ol class="pasos">
+        <li><h3>Documento de diseño</h3><p>Escribo qué quiero, para quién y cómo sabré que está terminado.</p><svg aria-hidden="true"><use href="#flecha"/></svg></li>
+        <li><h3>Plan por etapas</h3><p>Atenea divide el trabajo y yo apruebo el plan.</p><svg aria-hidden="true"><use href="#flecha"/></svg></li>
+        <li><h3>Desarrollo</h3><p>Apolo diseña y Hefesto programa.</p><svg aria-hidden="true"><use href="#flecha"/></svg></li>
+        <li><h3>Revisión</h3><p>Argos revisa lo que se ha hecho.</p><svg aria-hidden="true"><use href="#flecha"/></svg></li>
+        <li><h3>Prueba en navegador</h3><p>Artemisa abre la web y la prueba.</p><svg aria-hidden="true"><use href="#flecha"/></svg></li>
+        <li class="paso-mejora"><h3>Mejora del método</h3><p>Deméter resume qué falló y yo decido qué cambiar.</p></li>
+      </ol>
+      <p class="vuelta">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v6a5 5 0 0 1-5 5H4M9 10l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        El siguiente proyecto empieza con el método ya corregido.
+      </p>
+    </section>
+  </main>
+
+  <!-- ========== 6. QUÉ ESTOY APRENDIENDO Y CONTACTO ========== -->
+  <footer class="pie" id="contacto">
+    <div class="ancho pie-contenido">
+      <div>
+        <h2>¿Hablamos?</h2>
+        <p>Busco prácticas de desarrollo web en Granada.</p>
+        <h3>Qué estoy aprendiendo</h3>
+        <p>Ahora estoy con Java, y repasando Python y MySQL.</p>
+      </div>
+      <div class="pie-enlaces">
+        <a class="boton boton-principal" href="mailto:leugim797@gmail.com">leugim797@gmail.com</a>
+        <a class="boton" href="https://github.com/leugim797">GitHub</a>
+        <a class="boton" href="https://linkedin.com/in/miguelherreraserrano">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

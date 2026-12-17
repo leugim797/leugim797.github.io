@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 832 520">
+  <defs>
+    <linearGradient id="cuerpo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b7178"/><stop offset="1" stop-color="#3b4046"/></linearGradient>
+    <linearGradient id="puerta" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#565c63"/><stop offset="1" stop-color="#2c3035"/></linearGradient>
+  </defs>
+  <rect width="832" height="520" fill="#101010"/>
+  <g transform="translate(156 40)">
+    <rect x="5" y="5" width="510" height="430" rx="22" fill="url(#cuerpo)" stroke="#1f2226" stroke-width="8"/>
+    <rect x="25" y="25" width="470" height="390" rx="14" fill="url(#puerta)" stroke="#1f2226" stroke-width="5"/>
+    <g fill="#8a8f96" stroke="#3a3d42" stroke-width="2">
+      <circle cx="40" cy="40" r="7"/><circle cx="40" cy="210" r="7"/><circle cx="40" cy="380" r="7"/>
+      <circle cx="480" cy="40" r="7"/><circle cx="480" cy="210" r="7"/><circle cx="480" cy="380" r="7"/>
+    </g>
+    <rect x="488" y="150" width="20" height="40" rx="4" fill="#25282c"/>
+    <rect x="488" y="250" width="20" height="40" rx="4" fill="#25282c"/>
+    <g fill="#9dff6e" font-family="ui-monospace, Consolas, 'DejaVu Sans Mono', monospace" font-weight="700" font-size="76" text-anchor="middle">
+      <text x="170" y="246">3</text><text x="260" y="246">0</text><text x="350" y="246">5</text>
+    </g>
+  </g>
+</svg>

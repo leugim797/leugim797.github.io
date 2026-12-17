@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" font-family="Montserrat, 'Segoe UI', Roboto, 'Noto Sans', Arial, sans-serif" text-anchor="middle">
+  <rect width="480" height="300" fill="#e6efee"/>
+  <path d="M240 84v24M90 124v-16h300v16M240 108v16" fill="none" stroke="#719996" stroke-width="2"/>
+  <rect x="20" y="24" width="440" height="64" rx="6" fill="#0c162c"/>
+  <text x="240" y="52" font-size="20" font-weight="700" fill="#ffffff">Atenea</text>
+  <text x="240" y="74" font-size="15" fill="#e3e9ee">planifica y dirige</text>
+  <rect x="20" y="122" width="140" height="70" rx="6" fill="#ffffff"/>
+  <text x="90" y="153" font-size="17" font-weight="700" fill="#0c162c">Apolo</text>
+  <text x="90" y="175" font-size="15" fill="#1b2a3a">diseña</text>
+  <rect x="170" y="122" width="140" height="70" rx="6" fill="#ffffff"/>
+  <text x="240" y="153" font-size="17" font-weight="700" fill="#0c162c">Hefesto</text>
+  <text x="240" y="175" font-size="15" fill="#1b2a3a">programa</text>
+  <rect x="320" y="122" width="140" height="70" rx="6" fill="#ffffff"/>
+  <text x="390" y="153" font-size="17" font-weight="700" fill="#0c162c">Argos</text>
+  <text x="390" y="175" font-size="15" fill="#1b2a3a">revisa</text>
+  <rect x="20" y="202" width="140" height="70" rx="6" fill="#ffffff"/>
+  <text x="90" y="233" font-size="17" font-weight="700" fill="#0c162c">Artemisa</text>
+  <text x="90" y="255" font-size="15" fill="#1b2a3a">prueba</text>
+  <rect x="170" y="202" width="140" height="70" rx="6" fill="#ffffff"/>
+  <text x="240" y="233" font-size="17" font-weight="700" fill="#0c162c">Hermes</text>
+  <text x="240" y="255" font-size="15" fill="#1b2a3a">investiga</text>
+  <rect x="320" y="202" width="140" height="70" rx="6" fill="#a9cbc8"/>
+  <text x="390" y="233" font-size="17" font-weight="700" fill="#0c162c">Deméter</text>
+  <text x="390" y="255" font-size="15" fill="#1b2a3a">mejora</text>
+</svg>
