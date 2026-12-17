@@ -19,7 +19,7 @@ const TRABAJOS = [
     etiqueta: "Dirigido con IA",
     estado: "En fase final",
     queHace:
-      "Aventura gráfica para navegador en una Granada steampunk, con 9 puzles y dos finales.",
+      "Aventura gráfica para navegador en una Granada steampunk, con 9 puzles y dos finales. Se juega en ordenador.",
     problema:
       "Quería llevar un ejercicio de clase más lejos: de adivinar una combinación a investigar, hablar con personajes y resolver acertijos.",
     queDecidi:
@@ -27,8 +27,8 @@ const TRABAJOS = [
     queCambie: "",
     queAprendi: "",
     tecnologias: ["HTML", "CSS", "JavaScript"],
-    demo: "",
-    codigo: "",
+    demo: "https://leugim797.github.io/candela-corazon-granada/",
+    codigo: "https://github.com/leugim797/candela-corazon-granada",
     clip: "",
     imagen: "img/candela-plaza-nueva.jpg",
     descripcionImagen:
