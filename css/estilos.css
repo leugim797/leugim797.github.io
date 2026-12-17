@@ -352,6 +352,12 @@ h1 { font-size: clamp(58px, 8vw, 104px); line-height: 0.92; }
 
 /* ---------- 8. Cómo trabajo ---------- */
 
+/* Ordenador: solo el esquema. Móvil (apartado 10): los pasos y un enlace al esquema. */
+.esquema { display: block; margin-top: 32px; }
+.esquema img { width: 100%; height: auto; border-radius: var(--esquina); box-shadow: 0 0 0 1px var(--linea); }
+.esquema-enlace { display: none; }
+@media (min-width: 861px) { #como-trabajo .pasos, #como-trabajo .vuelta { display: none; } }
+
 .pasos {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -367,14 +373,6 @@ h1 { font-size: clamp(58px, 8vw, 104px); line-height: 0.92; }
 /* El tercero está al final de la fila: su flecha baja a la fila siguiente */
 .pasos li:nth-child(3) svg { right: calc(50% - 12px); top: calc(100% + 4px); transform: rotate(90deg); }
 .pasos .paso-mejora { background: var(--agua); }
-
-/* En ordenador la segunda fila va de derecha a izquierda, siguiendo la flecha */
-@media (min-width: 861px) {
-  .pasos li:nth-child(4) { grid-area: 2 / 3; }
-  .pasos li:nth-child(5) { grid-area: 2 / 2; }
-  .pasos li:nth-child(6) { grid-area: 2 / 1; }
-  .pasos li:nth-child(4) svg, .pasos li:nth-child(5) svg { right: auto; left: -36px; transform: rotate(180deg); }
-}
 
 .vuelta { display: flex; gap: 12px; align-items: center; margin-top: 20px; font-weight: 600; }
 .vuelta svg { flex: none; width: 24px; height: 24px; color: var(--agua-media); transform: rotate(90deg); }
@@ -395,7 +393,12 @@ h1 { font-size: clamp(58px, 8vw, 104px); line-height: 0.92; }
   .presentacion, .destacados, .destacado:first-child, .evolucion, .leyenda, .pasos { grid-template-columns: minmax(0, 1fr); }
   .destacado:first-child { gap: 20px; }
 
-  /* El esquema pasa a una columna, con todas las flechas hacia abajo */
+  /* El enlace al esquema, en lugar de la imagen */
+  .esquema { margin-top: 12px; }
+  .esquema img { display: none; }
+  .esquema-enlace { display: inline-block; padding: 10px 0; font-weight: 700; text-decoration: underline; }
+
+  /* Los pasos van en una columna, con todas las flechas hacia abajo */
   .pasos { gap: 36px; }
   .pasos svg, .pasos li:nth-child(3) svg { right: calc(50% - 12px); top: calc(100% + 6px); transform: rotate(90deg); }
 }

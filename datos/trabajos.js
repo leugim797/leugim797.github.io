@@ -82,8 +82,8 @@ const TRABAJOS = [
       "Al principio quería escribir también en el Excel; al final decidí que el panel solo lo lea.",
     queAprendi: "",
     tecnologias: ["HTML", "CSS", "JavaScript"],
-    demo: "",
-    codigo: "",
+    demo: "https://leugim797.github.io/panel-de-tareas/?demo",
+    codigo: "https://github.com/leugim797/panel-de-tareas",
     clip: "",
     imagen: "img/panel-de-tareas.jpg",
     descripcionImagen:
