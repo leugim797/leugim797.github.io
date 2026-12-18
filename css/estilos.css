@@ -359,7 +359,32 @@ h1 { font-size: clamp(58px, 8vw, 104px); line-height: 0.92; }
 
 /* Ordenador: solo el esquema. Móvil (apartado 10): los pasos y un enlace al esquema. */
 .esquema { display: block; margin-top: 32px; }
-.esquema img { width: 100%; height: auto; border-radius: var(--esquina); box-shadow: 0 0 0 1px var(--linea); }
+/* Esquema del Panteón: SVG dibujado en index.html y animado por js/esquema.js */
+.esquema-svg {
+  --flecha: #4d7a76;  /* verde de las flechas */
+  --brillo: #3fa89c;  /* el flujo activo: un verde agua más vivo */
+  display: block; width: 100%; height: auto; background: var(--blanco);
+  border-radius: var(--esquina); box-shadow: 0 0 0 1px var(--linea);
+}
+.esquema-svg text { font-family: var(--letra-texto); fill: var(--texto); }
+.esquema-svg .titulo { font-family: var(--letra-titulos); fill: var(--noche); }
+.esquema-svg .centro { text-anchor: middle; }
+.esquema-svg .flecha .base { stroke-width: 5; fill: none; }
+.esquema-svg .flecha .punta { stroke: none; }
+.esquema-svg .flecha.verde .base { stroke: var(--flecha); }
+.esquema-svg .flecha.verde .punta { fill: var(--flecha); }
+.esquema-svg .flecha.oscura .base { stroke: var(--noche); }
+.esquema-svg .flecha.oscura .punta { fill: var(--noche); }
+.esquema-svg .flecha .etiqueta { font-size: 28px; fill: var(--texto-suave); transition: fill .35s; }
+.esquema-svg.animado .flecha { opacity: .55; transition: opacity .35s ease-out; }
+.esquema-svg.animado .flecha.activa { opacity: 1; }
+.esquema-svg .flecha.activa .etiqueta { fill: var(--enlace); font-weight: 700; }
+.esquema-svg .rastro { stroke: var(--brillo); stroke-width: 8; stroke-linecap: round; fill: none; }
+.esquema-svg .chispa, .esquema-svg .halo { fill: var(--brillo); }
+.esquema-svg .chispa, .esquema-svg .halo, .esquema-svg .rastro, .esquema-svg .aro { opacity: 0; }
+.esquema-svg .aro { fill: none; stroke: var(--brillo); stroke-width: 7; }
+.esquema-svg .aro.claro { stroke: var(--agua); }
+.esquema-svg .version-nueva { font-weight: 800; }
 .esquema-enlace { display: none; }
 @media (min-width: 861px) { #como-trabajo .pasos, #como-trabajo .vuelta { display: none; } }
 
@@ -400,7 +425,7 @@ h1 { font-size: clamp(58px, 8vw, 104px); line-height: 0.92; }
 
   /* El enlace al esquema, en lugar de la imagen */
   .esquema { margin-top: 12px; }
-  .esquema img { display: none; }
+  .esquema-svg { display: none; }
   .esquema-enlace { display: inline-block; padding: 10px 0; font-weight: 700; text-decoration: underline; }
 
   /* Los pasos van en una columna, con todas las flechas hacia abajo */

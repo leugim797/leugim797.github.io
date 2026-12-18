@@ -15,11 +15,12 @@
   <meta property="og:image" content="https://leugim797.github.io/img/candela-inicio.jpg">
 
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/estilos.css?v=3">
+  <link rel="stylesheet" href="css/estilos.css?v=4">
 
   <!-- Primero los datos y después el código que los pinta. Este orden importa. -->
   <script src="datos/trabajos.js" defer></script>
   <script src="js/app.js" defer></script>
+  <script src="js/esquema.js" defer></script>
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -118,12 +119,91 @@
       <h2 id="titulo-como"><span class="subrayado">Cómo trabajo</span></h2>
       <p class="intro">Mis proyectos personales grandes siguen este recorrido con El Panteón, mi equipo de agentes de IA. Cada agente hace una sola cosa y yo doy el visto bueno al cerrar cada etapa.</p>
 
-      <!-- En ordenador se ve el esquema completo. En móvil su texto no se leería: se ven los pasos de debajo y un enlace a la imagen. -->
-      <a class="esquema" href="img/panteon-esquema.webp" target="_blank" rel="noopener">
-        <img src="img/panteon-esquema.webp" width="2272" height="1278" loading="lazy"
-             alt="Esquema del Panteón. Yo defino el proyecto, apruebo cada etapa y reviso el resultado. Atenea planifica y reparte el trabajo, sin escribir código. Apolo diseña, Hefesto programa y Hermes investiga; Argos revisa el código y Artemisa prueba la web. Con el proyecto terminado, Deméter analiza el gasto y los fallos y propone mejoras; yo decido cuáles entran en la versión siguiente.">
-        <span class="esquema-enlace">Ver el esquema completo<span class="oculto"> (se abre en otra pestaña)</span></span>
-      </a>
+      <!-- En ordenador se ve el esquema animado (js/esquema.js). En móvil su texto no se leería: se ven los pasos de debajo y un enlace a la imagen. -->
+      <div class="esquema">
+        <svg class="esquema-svg" id="esquema" viewBox="0 0 2576 1449" role="img" aria-labelledby="esquema-titulo esquema-desc">
+          <title id="esquema-titulo">Esquema del Panteón</title>
+          <desc id="esquema-desc">Yo defino el proyecto, apruebo cada etapa y reviso el resultado. Atenea planifica y reparte el trabajo, sin escribir código. Apolo diseña, Hefesto programa y Hermes investiga; Argos revisa el código y Artemisa prueba la web. Con el proyecto terminado, Deméter analiza el gasto y los fallos y propone mejoras; yo decido cuáles entran en la versión siguiente.</desc>
+
+          <!-- Cabecera -->
+          <text class="titulo" x="98" y="207" font-size="168">EL PANTEÓN</text>
+          <text x="773" y="133" font-size="38" font-weight="700" style="fill:var(--bosque)">Mi equipo de agentes de IA para crear software con Claude Code.</text>
+          <text x="773" y="188" font-size="38" style="fill:var(--bosque)">Lo diseñé yo, trabajo con él y lo mejoro con cada proyecto.</text>
+
+          <!-- YO -->
+          <rect x="103" y="322" width="386" height="505" rx="10" fill="var(--agua)"/>
+          <rect class="aro" id="aro-yo" x="103" y="322" width="386" height="505" rx="10"/>
+          <text class="titulo centro" x="296" y="517" font-size="100">YO</text>
+          <text class="centro" x="296" y="610" font-size="31">Defino el proyecto,</text>
+          <text class="centro" x="296" y="653" font-size="31">apruebo cada etapa y</text>
+          <text class="centro" x="296" y="697" font-size="31">reviso el resultado</text>
+
+          <!-- ATENEA -->
+          <rect x="644" y="322" width="386" height="505" rx="10" fill="var(--noche)"/>
+          <rect class="aro claro" id="aro-atenea" x="644" y="322" width="386" height="505" rx="10"/>
+          <text class="titulo centro" x="837" y="497" font-size="100" style="fill:var(--blanco)">ATENEA</text>
+          <text class="centro" x="837" y="547" font-size="31" font-weight="700" style="fill:var(--agua)">Dirige</text>
+          <text class="centro" x="837" y="632" font-size="31" style="fill:var(--blanco)">Planifica, reparte el</text>
+          <text class="centro" x="837" y="675" font-size="31" style="fill:var(--blanco)">trabajo y documenta.</text>
+          <text class="centro" x="837" y="718" font-size="31" style="fill:var(--blanco)">No escribe código</text>
+
+          <!-- EQUIPO -->
+          <rect x="1185" y="322" width="772" height="505" rx="10" fill="var(--agua-clara)"/>
+          <text x="1217" y="367" font-size="27" font-weight="700" style="fill:var(--enlace)">Crean</text>
+          <text x="1217" y="606" font-size="27" font-weight="700" style="fill:var(--enlace)">Comprueban</text>
+          <g id="tarjetas"></g>
+
+          <!-- PROYECTO TERMINADO -->
+          <rect x="2114" y="448" width="356" height="253" rx="10" fill="var(--blanco)" stroke="var(--noche)" stroke-width="4"/>
+          <rect class="aro" id="aro-proyecto" x="2114" y="448" width="356" height="253" rx="10"/>
+          <text class="titulo centro" x="2292" y="545" font-size="64">PROYECTO</text>
+          <text class="titulo centro" x="2292" y="603" font-size="64">TERMINADO</text>
+          <text class="centro" x="2292" y="641" font-size="29">Revisado y probado</text>
+
+          <!-- DEMÉTER -->
+          <rect x="2113" y="938" width="358" height="223" rx="10" fill="var(--agua-clara)"/>
+          <rect class="aro" id="aro-demeter" x="2113" y="938" width="358" height="223" rx="10"/>
+          <text class="titulo centro" x="2292" y="1030" font-size="64">DEMÉTER</text>
+          <text class="centro" x="2292" y="1069" font-size="28">Analiza gasto y fallos,</text>
+          <text class="centro" x="2292" y="1106" font-size="28">y propone mejoras</text>
+
+          <!-- NUEVA VERSIÓN -->
+          <rect x="646" y="939" width="1310" height="221" rx="10" fill="var(--blanco)" stroke="var(--noche)" stroke-width="4"/>
+          <rect class="aro" id="aro-version" x="646" y="939" width="1310" height="221" rx="10"/>
+          <text class="titulo" x="694" y="1028" font-size="64">NUEVA VERSIÓN</text>
+          <text x="694" y="1067" font-size="29">Yo decido qué mejoras entran.</text>
+          <text x="694" y="1107" font-size="29" font-weight="700">v1 · v2 · v3 · v3.1 · v3.2 · v3.3 · <tspan class="version-nueva" id="version-nueva">v3.4</tspan></text>
+          <text x="1277" y="1002" font-size="27" font-weight="700" style="fill:var(--bosque)">Un ejemplo medido</text>
+          <text x="1277" y="1040" font-size="25">Antes, 14 de 32 encargos de código llegaban a su</text>
+          <text x="1277" y="1077" font-size="25">tope de pasos. En un proyecto posterior,</text>
+          <text x="1277" y="1114" font-size="25">ninguno desde la etapa 1.</text>
+
+          <!-- CICLO DE MEJORA -->
+          <text class="titulo" x="103" y="990" font-size="62">CICLO DE MEJORA</text>
+          <text x="103" y="1030" font-size="30" style="fill:var(--texto-suave)">Lo que falla en un proyecto se</text>
+          <text x="103" y="1070" font-size="30" style="fill:var(--texto-suave)">corrige en la versión siguiente.</text>
+
+          <!-- Flechas (las dibuja el script a partir de la lista FLECHAS) -->
+          <g id="flechas"></g>
+
+          <!-- PIE -->
+          <rect x="0" y="1223" width="2576" height="226" fill="var(--noche)"/>
+          <text class="titulo" x="103" y="1325" font-size="74" style="fill:var(--agua)">ASÍ CUIDO</text>
+          <text class="titulo" x="103" y="1390" font-size="74" style="fill:var(--agua)">EL CONSUMO</text>
+          <g font-size="28">
+            <text x="644" y="1294" font-size="31" font-weight="700" style="fill:var(--blanco)">Un modelo para cada tarea</text>
+            <text x="644" y="1336" style="fill:var(--linea)">Opus planifica, Sonnet ejecuta y Haiku</text>
+            <text x="644" y="1373" style="fill:var(--linea)">busca información.</text>
+            <text x="1275" y="1294" font-size="31" font-weight="700" style="fill:var(--blanco)">Solo el contexto necesario</text>
+            <text x="1275" y="1336" style="fill:var(--linea)">Cada agente recibe los archivos y datos</text>
+            <text x="1275" y="1373" style="fill:var(--linea)">de su encargo.</text>
+            <text x="1906" y="1294" font-size="31" font-weight="700" style="fill:var(--blanco)">Límites vigilados</text>
+            <text x="1906" y="1336" style="fill:var(--linea)">Al 85 % del límite de 5 horas se frenan los</text>
+            <text x="1906" y="1373" style="fill:var(--linea)">encargos nuevos.</text>
+          </g>
+        </svg>
+        <a class="esquema-enlace" href="img/panteon-esquema.webp" target="_blank" rel="noopener">Ver el esquema completo<span class="oculto"> (se abre en otra pestaña)</span></a>
+      </div>
 
       <!-- La flecha entre pasos es un svg que se repite con <use> -->
       <svg width="0" height="0" class="oculto" aria-hidden="true">
